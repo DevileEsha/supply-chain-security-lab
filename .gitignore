@@ -1,8 +1,11 @@
-.venv/
 __pycache__/
 *.py[cod]
 *.egg-info/
+.venv/
+venv/
+build/
+dist/
 wheels/
 tampered/
 pwned.txt
-build/
+.env
