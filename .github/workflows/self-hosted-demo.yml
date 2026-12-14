@@ -15,7 +15,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-
+      - name: Verify trusted SHA-256 baseline
+        run: |
+          sha256sum --check app.py.sha256
       - name: Verify Azure runner
         run: |
           echo "Running on Azure self-hosted runner"
