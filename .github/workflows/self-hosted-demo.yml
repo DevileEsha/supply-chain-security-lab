@@ -33,3 +33,20 @@ jobs:
             echo "FAIL: app.py is missing"
             exit 1
           fi
+      - name: Detect simulated tampering
+        run: |
+          cp app.py app.py.clean
+          EXPECTED=$(sha256sum app.py | awk '{print $1}')
+
+          echo "# Unauthorized modification" >> app.py
+
+          ACTUAL=$(sha256sum app.py | awk '{print $1}')
+
+          if [ "$EXPECTED" != "$ACTUAL" ]; then
+            echo "PASS: Tampering detected!"
+          else
+            echo "FAIL: Tampering not detected!"
+            exit 1
+          fi
+
+          mv app.py.clean app.py
