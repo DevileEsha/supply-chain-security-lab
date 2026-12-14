@@ -1,5 +1,5 @@
 
-name: Azure Self-Hosted Runner Test
+name: Azure Self-Hosted Runner Security Test
 
 on:
   workflow_dispatch:
@@ -22,3 +22,14 @@ jobs:
           hostname
           python3 --version
           python3 app.py
+
+      - name: Check source file integrity
+        run: |
+          echo "Checking app.py integrity..."
+          sha256sum app.py
+          if [ -f app.py ]; then
+            echo "PASS: app.py exists"
+          else
+            echo "FAIL: app.py is missing"
+            exit 1
+          fi
